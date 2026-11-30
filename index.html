@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VetClínica | Cuidado Integral para Mascotas</title>
-  <link rel="stylesheet" href="main.css">
+  <link rel="stylesheet" href="css/main.css">
 </head>
 <body class="page">
 
@@ -14,18 +14,10 @@
       <a href="#" class="header__brand">🐾 VetClínica</a>
       <nav class="header__nav">
         <ul class="header__menu">
-          <li class="header__item">
-            <a href="#" class="header__enlace header__enlace--activo">Inicio</a>
-          </li>
-          <li class="header__item">
-            <a href="#" class="header__enlace">Servicios</a>
-          </li>
-          <li class="header__item">
-            <a href="#" class="header__enlace">Especialistas</a>
-          </li>
-          <li class="header__item">
-            <a href="#" class="header__enlace">Contacto</a>
-          </li>
+          <li class="header__item"><a href="#" class="header__enlace header__enlace--activo">Inicio</a></li>
+          <li class="header__item"><a href="#" class="header__enlace">Servicios</a></li>
+          <li class="header__item"><a href="#" class="header__enlace">Especialistas</a></li>
+          <li class="header__item"><a href="#" class="header__enlace">Contacto</a></li>
         </ul>
       </nav>
     </div>
@@ -47,12 +39,15 @@
           </div>
         </div>
 
+        <!-- TARJETA DE LOGIN CON API -->
         <div class="hero__visual">
-          <div class="hero__card">
-            <span class="hero__card-icon">🐶🐱</span>
-            <h2 class="hero__card-title">Chequeo Preventivo</h2>
-            <p class="hero__card-text">Primera evaluación general con descuento para mascotas nuevas.</p>
-          </div>
+          <form id="form-login" class="login-box">
+            <h2 class="login-box__title">Acceso Veterinarios</h2>
+            <input type="text" id="usuario" class="login-box__input" placeholder="Usuario" required>
+            <input type="password" id="clave" class="login-box__input" placeholder="Contraseña" required>
+            <button type="submit" class="btn btn--primary login-box__btn">Ingresar</button>
+            <p id="login-mensaje" class="login-box__msg">Prueba: emilys / emilyspass</p>
+          </form>
         </div>
       </div>
     </section>
@@ -108,6 +103,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="js/api.js"></script>
 </body>
 </html>

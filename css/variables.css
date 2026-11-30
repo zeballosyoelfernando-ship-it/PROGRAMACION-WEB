@@ -1,9 +1,10 @@
 :root {
   --color-primary: #0d9488;
   --color-primary-dark: #0f766e;
-  --color-accent: #f59e0b;
-  --color-accent-dark: #d97706;
-  --color-bg-light: #f0fdfa;
+  --color-primary-light: #f0fdfa;
+  --color-accent: #f97316;
+  --color-accent-dark: #ea580c;
+  --color-bg: #f8fafc;
   --color-white: #ffffff;
   --color-text: #1e293b;
   --color-text-muted: #64748b;
@@ -18,7 +19,7 @@
 
 .page {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--color-bg);
   color: var(--color-text);
-  background-color: #f8fafc;
   line-height: 1.6;
 }
