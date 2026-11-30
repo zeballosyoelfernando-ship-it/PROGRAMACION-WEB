@@ -11,13 +11,13 @@
   <!-- ENCABEZADO -->
   <header class="header">
     <div class="header__container">
-      <a href="#" class="header__brand">🐾 VetClínica</a>
+      <a href="#inicio" class="header__brand">🐾 VetClínica</a>
       <nav class="header__nav">
         <ul class="header__menu">
-          <li class="header__item"><a href="#" class="header__enlace header__enlace--activo">Inicio</a></li>
-          <li class="header__item"><a href="#" class="header__enlace">Servicios</a></li>
-          <li class="header__item"><a href="#" class="header__enlace">Especialistas</a></li>
-          <li class="header__item"><a href="#" class="header__enlace">Contacto</a></li>
+          <li class="header__item"><a href="#inicio" class="header__enlace header__enlace--activo">Inicio</a></li>
+          <li class="header__item"><a href="#servicios" class="header__enlace">Servicios</a></li>
+          <li class="header__item"><a href="#especialistas" class="header__enlace">Especialistas</a></li>
+          <li class="header__item"><a href="#contacto" class="header__enlace">Contacto</a></li>
         </ul>
       </nav>
     </div>
@@ -25,7 +25,8 @@
 
   <!-- CONTENIDO PRINCIPAL -->
   <main class="main">
-    <section class="hero">
+    <!-- PORTADA -->
+    <section id="inicio" class="hero">
       <div class="hero__container">
         <div class="hero__content">
           <span class="hero__badge">Atención Veterinaria 24/7</span>
@@ -34,12 +35,12 @@
             Contamos con consultas médicas generales, vacunación, peluquería canina y diagnósticos especializados con profesionales dedicados al bienestar animal.
           </p>
           <div class="hero__actions">
-            <button type="button" class="btn btn--primary">Agendar Consulta</button>
-            <button type="button" class="btn btn--outline">Ver Servicios</button>
+            <button type="button" class="btn btn--primary btn-agendar" data-servicio="Consulta General">Agendar Consulta</button>
+            <a href="#servicios" class="btn btn--outline">Ver Servicios</a>
           </div>
         </div>
 
-        <!-- TARJETA DE LOGIN CON API -->
+        <!-- LOGIN CON API -->
         <div class="hero__visual">
           <form id="form-login" class="login-box">
             <h2 class="login-box__title">Acceso Veterinarios</h2>
@@ -52,7 +53,8 @@
       </div>
     </section>
 
-    <section class="services">
+    <!-- SERVICIOS -->
+    <section id="servicios" class="services">
       <div class="services__container">
         <div class="services__header">
           <h2 class="services__title">Nuestros Servicios</h2>
@@ -64,41 +66,92 @@
             <div class="service-card__icon">🩺</div>
             <h3 class="service-card__title">Consulta General</h3>
             <p class="service-card__text">Revisión completa del estado de salud, control de peso y diagnóstico oportuno.</p>
-            <button type="button" class="btn btn--outline">Más información</button>
+            <button type="button" class="btn btn--outline btn-agendar" data-servicio="Consulta General">Agendar Consulta</button>
           </article>
 
           <article class="service-card service-card--featured">
             <div class="service-card__icon">💉</div>
             <h3 class="service-card__title">Vacunación y Desparasitación</h3>
             <p class="service-card__text">Esquemas completos de inmunización para cachorros y mascotas adultas.</p>
-            <button type="button" class="btn btn--primary">Solicitar Cartilla</button>
+            <button type="button" class="btn btn--primary btn-agendar" data-servicio="Vacunación">Solicitar Cartilla</button>
           </article>
 
           <article class="service-card">
             <div class="service-card__icon">✂️</div>
             <h3 class="service-card__title">Baño y Peluquería</h3>
             <p class="service-card__text">Higiene dermatológica, corte de uñas y estética con productos hipoalergénicos.</p>
-            <button type="button" class="btn btn--outline">Más información</button>
+            <button type="button" class="btn btn--outline btn-agendar" data-servicio="Baño y Peluquería">Reservar Turno</button>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="cta-banner">
+    <!-- ESPECIALISTAS (Reutiliza las mismas clases BEM de tarjetas) -->
+    <section id="especialistas" class="services services--alt">
+      <div class="services__container">
+        <div class="services__header">
+          <h2 class="services__title">Nuestros Especialistas</h2>
+          <p class="services__subtitle">Profesionales certificados al cuidado de tu compañero</p>
+        </div>
+
+        <div class="services__grid">
+          <article class="service-card">
+            <div class="service-card__icon">👨‍⚕️</div>
+            <h3 class="service-card__title">Dr. Carlos Mendoza</h3>
+            <p class="service-card__text">Medicina Interna y Diagnóstico Clínico en pequeños animales.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__icon">👩‍⚕️</div>
+            <h3 class="service-card__title">Dra. Valeria Rojas</h3>
+            <p class="service-card__text">Cirugía General, Vacunación y Control Preventivo.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__icon">🐕</div>
+            <h3 class="service-card__title">Lic. Sofía Paredes</h3>
+            <p class="service-card__text">Dermatología Veterinaria y Estética Canina.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANNER DE EMERGENCIAS -->
+    <section id="contacto" class="cta-banner">
       <div class="cta-banner__container">
         <div class="cta-banner__info">
           <h2 class="cta-banner__title">¿Tu mascota necesita atención urgente?</h2>
-          <p class="cta-banner__text">Nuestro equipo de guardia está listo para recibirte de lunes a domingo.</p>
+          <p class="cta-banner__text">Guardia veterinaria 24/7 • Teléfono: +591 71500123 • Av. Arce #2450</p>
         </div>
-        <button type="button" class="btn btn--accent">Llamar a Emergencias</button>
+        <a href="tel:+59171500123" class="btn btn--accent">Llamar a Emergencias</a>
       </div>
     </section>
   </main>
 
+  <!-- VENTANA EMERGENTE PARA AGENDAR CITA -->
+  <div id="modal-cita" class="modal">
+    <form id="form-cita" class="login-box modal__box">
+      <div class="modal__header">
+        <h2 class="login-box__title">Reservar Cita</h2>
+        <button type="button" id="cerrar-modal" class="modal__close">&times;</button>
+      </div>
+      <input type="text" id="cita-mascota" class="login-box__input" placeholder="Nombre de la mascota" required>
+      <input type="text" id="cita-dueno" class="login-box__input" placeholder="Nombre del dueño" required>
+      <select id="cita-servicio" class="login-box__input">
+        <option value="Consulta General">Consulta General</option>
+        <option value="Vacunación">Vacunación y Desparasitación</option>
+        <option value="Baño y Peluquería">Baño y Peluquería</option>
+      </select>
+      <input type="date" id="cita-fecha" class="login-box__input" required>
+      <button type="submit" class="btn btn--primary login-box__btn">Confirmar Reserva</button>
+      <p id="cita-mensaje" class="login-box__msg"></p>
+    </form>
+  </div>
+
   <!-- PIE DE PÁGINA -->
   <footer class="footer">
     <div class="footer__container">
-      <p class="footer__text">🐾 VetClínica - Centro Veterinario Integral</p>
+      <p class="footer__text">🐾 VetClínica - Centro Veterinario Integral | Atención Lunes a Domingo</p>
       <p class="footer__copy">&copy; 2026 Todos los derechos reservados | Programación Web 1</p>
     </div>
   </footer>
