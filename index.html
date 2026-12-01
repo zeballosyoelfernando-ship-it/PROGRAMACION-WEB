@@ -1,23 +1,26 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VetClínica | Cuidado Integral para Mascotas</title>
-  <link rel="stylesheet" href="css/main.css">
+<!DOCTYPE html> <!-- Indica que el documento usa HTML5 -->
+<html lang="es"> <!-- Abre la página en idioma español -->
+<head> <!-- Configuración invisible de la página -->
+  <meta charset="UTF-8"> <!-- Permite tildes y letra ñ -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Hace que la página sea responsiva en celulares -->
+  <title>VetClínica | Cuidado Integral para Mascotas</title> <!-- Título de la pestaña -->
+  <link rel="stylesheet" href="css/main.css"> <!-- Enlaza los estilos CSS -->
 </head>
-<body class="page">
+<body class="page"> <!-- Cuerpo principal de la web -->
 
-  <!-- ENCABEZADO -->
-  <header class="header">
-    <div class="header__container">
-      <a href="#inicio" class="header__brand">🐾 VetClínica</a>
-      <nav class="header__nav">
-        <ul class="header__menu">
-          <li class="header__item"><a href="#inicio" class="header__enlace header__enlace--activo">Inicio</a></li>
-          <li class="header__item"><a href="#servicios" class="header__enlace">Servicios</a></li>
-          <li class="header__item"><a href="#especialistas" class="header__enlace">Especialistas</a></li>
-          <li class="header__item"><a href="#contacto" class="header__enlace">Contacto</a></li>
+  <!-- ENCABEZADO CON MENÚ HAMBURGUESA -->
+  <header class="header"> <!-- Barra superior fija -->
+    <div class="header__container"> <!-- Contenedor centrado -->
+      <a href="#inicio" class="header__brand">🐾 VetClínica</a> <!-- Logo de la veterinaria -->
+      
+      <button type="button" id="btn-menu" class="header__toggle" aria-label="Abrir menú">☰</button> <!-- Botón hamburguesa visible en celulares -->
+
+      <nav id="nav-menu" class="header__nav"> <!-- Menú de navegación -->
+        <ul class="header__menu"> <!-- Lista de enlaces -->
+          <li class="header__item"><a href="#inicio" class="header__enlace header__enlace--activo">Inicio</a></li> <!-- Enlace a portada -->
+          <li class="header__item"><a href="#servicios" class="header__enlace">Servicios</a></li> <!-- Enlace a servicios -->
+          <li class="header__item"><a href="#especialistas" class="header__enlace">Especialistas</a></li> <!-- Enlace a doctores -->
+          <li class="header__item"><a href="#contacto" class="header__enlace">Contacto</a></li> <!-- Enlace a emergencias -->
         </ul>
       </nav>
     </div>
@@ -25,68 +28,101 @@
 
   <!-- CONTENIDO PRINCIPAL -->
   <main class="main">
-    <!-- PORTADA -->
+    <!-- PORTADA (HERO) -->
     <section id="inicio" class="hero">
       <div class="hero__container">
         <div class="hero__content">
-          <span class="hero__badge">Atención Veterinaria 24/7</span>
-          <h1 class="hero__title">Cuidamos a tu mascota como parte de nuestra familia</h1>
+          <span class="hero__badge">🏥 Clínica Veterinaria 24/7 • La Paz</span> <!-- Etiqueta superior -->
+          <h1 class="hero__title">Cuidamos a tu mascota como parte de nuestra familia</h1> <!-- Título principal -->
           <p class="hero__text">
-            Contamos con consultas médicas generales, vacunación, peluquería canina y diagnósticos especializados con profesionales dedicados al bienestar animal.
+            Consultas médicas generales, vacunación, cirugía preventiva y peluquería canina con atención cálida y profesional.
           </p>
           <div class="hero__actions">
-            <button type="button" class="btn btn--primary btn-agendar" data-servicio="Consulta General">Agendar Consulta</button>
-            <a href="#servicios" class="btn btn--outline">Ver Servicios</a>
+            <button type="button" class="btn btn--primary btn-agendar" data-servicio="Consulta General">Agendar Consulta</button> <!-- Abre modal de cita -->
+            <a href="#servicios" class="btn btn--outline">Ver Servicios y Precios</a> <!-- Baja a servicios -->
+          </div>
+          <div class="hero__stats"> <!-- Indicadores visuales de confianza -->
+            <div class="hero__stat"><strong>+500</strong><span>Pacientes felices</span></div>
+            <div class="hero__stat"><strong>24/7</strong><span>Guardia médica</span></div>
+            <div class="hero__stat"><strong>100%</strong><span>Atención certificada</span></div>
           </div>
         </div>
 
-        <!-- LOGIN CON API -->
+        <!-- TARJETA DE ACCESO Y REGISTRO DE USUARIOS -->
         <div class="hero__visual">
-          <form id="form-login" class="login-box">
-            <h2 class="login-box__title">Acceso Veterinarios</h2>
-            <input type="text" id="usuario" class="login-box__input" placeholder="Usuario" required>
-            <input type="password" id="clave" class="login-box__input" placeholder="Contraseña" required>
-            <button type="submit" class="btn btn--primary login-box__btn">Ingresar</button>
-            <p id="login-mensaje" class="login-box__msg">Prueba: emilys / emilyspass</p>
-          </form>
+          <div class="login-box">
+            <!-- Pestañas para cambiar entre Login y Crear Cuenta -->
+            <div class="login-tabs">
+              <button type="button" id="tab-login" class="login-tabs__btn login-tabs__btn--activo">Iniciar Sesión</button>
+              <button type="button" id="tab-registro" class="login-tabs__btn">Crear Cuenta</button>
+            </div>
+
+            <!-- FORMULARIO 1: INICIAR SESIÓN (API + USUARIOS REGISTRADOS) -->
+            <form id="form-login" class="login-form">
+              <input type="text" id="usuario" class="login-box__input" placeholder="Usuario o correo" required> <!-- Campo usuario -->
+              <div class="password-group"> <!-- Caja que junta contraseña y botón ojito -->
+                <input type="password" id="clave" class="login-box__input password-group__input" placeholder="Contraseña" required>
+                <button type="button" id="btn-ver-clave" class="password-group__btn" title="Mostrar contraseña">👁️</button>
+              </div>
+              <div class="login-options"> <!-- Opciones extra de login -->
+                <label class="login-options__check"><input type="checkbox" id="recordar"> Recordarme</label>
+                <button type="button" id="btn-olvide" class="login-options__link">¿Olvidaste tu clave?</button>
+              </div>
+              <button type="submit" class="btn btn--primary login-box__btn">Ingresar</button>
+              <button type="button" id="btn-salir" class="btn btn--outline login-box__btn oculto">Cerrar Sesión</button> <!-- Aparece al iniciar sesión -->
+              <p id="login-mensaje" class="login-box__msg">API prueba: emilys / emilyspass</p>
+            </form>
+
+            <!-- FORMULARIO 2: CREAR NUEVO USUARIO (Oculto por defecto) -->
+            <form id="form-registro" class="login-form oculto">
+              <input type="text" id="reg-usuario" class="login-box__input" placeholder="Nombre de usuario" required>
+              <input type="email" id="reg-correo" class="login-box__input" placeholder="Correo electrónico" required>
+              <input type="password" id="reg-clave" class="login-box__input" placeholder="Crear contraseña" required>
+              <button type="submit" class="btn btn--primary login-box__btn">Registrarme</button>
+              <p id="reg-mensaje" class="login-box__msg">Crea tu cuenta para ingresar al sistema</p>
+            </form>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- SERVICIOS -->
+    <!-- SERVICIOS CON PRECIOS EN BOLIVIANOS -->
     <section id="servicios" class="services">
       <div class="services__container">
         <div class="services__header">
           <h2 class="services__title">Nuestros Servicios</h2>
-          <p class="services__subtitle">Soluciones médicas y estéticas para perros y gatos</p>
+          <p class="services__subtitle">Tarifas transparentes en Bolivianos (Bs.) para perros y gatos</p>
         </div>
 
         <div class="services__grid">
           <article class="service-card">
             <div class="service-card__icon">🩺</div>
             <h3 class="service-card__title">Consulta General</h3>
-            <p class="service-card__text">Revisión completa del estado de salud, control de peso y diagnóstico oportuno.</p>
+            <span class="service-card__price">Bs. 80</span> <!-- Precio en Bs -->
+            <p class="service-card__text">Revisión clínica completa, control de peso, temperatura y diagnóstico oportuno.</p>
             <button type="button" class="btn btn--outline btn-agendar" data-servicio="Consulta General">Agendar Consulta</button>
           </article>
 
           <article class="service-card service-card--featured">
             <div class="service-card__icon">💉</div>
             <h3 class="service-card__title">Vacunación y Desparasitación</h3>
-            <p class="service-card__text">Esquemas completos de inmunización para cachorros y mascotas adultas.</p>
-            <button type="button" class="btn btn--primary btn-agendar" data-servicio="Vacunación">Solicitar Cartilla</button>
+            <span class="service-card__price">Bs. 120</span> <!-- Precio en Bs -->
+            <p class="service-card__text">Esquemas completos de inmunización y carnet sanitario para cachorros y adultos.</p>
+            <button type="button" class="btn btn--primary btn-agendar" data-servicio="Vacunación">Solicitar Vacuna</button>
           </article>
 
           <article class="service-card">
             <div class="service-card__icon">✂️</div>
             <h3 class="service-card__title">Baño y Peluquería</h3>
-            <p class="service-card__text">Higiene dermatológica, corte de uñas y estética con productos hipoalergénicos.</p>
+            <span class="service-card__price">Bs. 100</span> <!-- Precio en Bs -->
+            <p class="service-card__text">Baño medicado, corte de pelo, limpieza de oídos y corte de uñas.</p>
             <button type="button" class="btn btn--outline btn-agendar" data-servicio="Baño y Peluquería">Reservar Turno</button>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ESPECIALISTAS (Reutiliza las mismas clases BEM de tarjetas) -->
+    <!-- ESPECIALISTAS -->
     <section id="especialistas" class="services services--alt">
       <div class="services__container">
         <div class="services__header">
@@ -121,29 +157,52 @@
       <div class="cta-banner__container">
         <div class="cta-banner__info">
           <h2 class="cta-banner__title">¿Tu mascota necesita atención urgente?</h2>
-          <p class="cta-banner__text">Guardia veterinaria 24/7 • Teléfono: +591 71500123 • Av. Arce #2450</p>
+          <p class="cta-banner__text">Guardia veterinaria 24/7 • Tel: +591 71500123 • Av. Arce #2450, La Paz</p>
         </div>
         <a href="tel:+59171500123" class="btn btn--accent">Llamar a Emergencias</a>
       </div>
     </section>
   </main>
 
-  <!-- VENTANA EMERGENTE PARA AGENDAR CITA -->
+  <!-- VENTANA EMERGENTE COMPLETA PARA REGISTRAR CONSULTA -->
   <div id="modal-cita" class="modal">
     <form id="form-cita" class="login-box modal__box">
       <div class="modal__header">
-        <h2 class="login-box__title">Reservar Cita</h2>
+        <h2 class="login-box__title">🐾 Registrar Consulta</h2>
         <button type="button" id="cerrar-modal" class="modal__close">&times;</button>
       </div>
-      <input type="text" id="cita-mascota" class="login-box__input" placeholder="Nombre de la mascota" required>
-      <input type="text" id="cita-dueno" class="login-box__input" placeholder="Nombre del dueño" required>
+
+      <!-- Datos del Perro / Mascota -->
+      <div class="form-row">
+        <input type="text" id="cita-mascota" class="login-box__input" placeholder="Nombre del perro" required>
+        <input type="text" id="cita-raza" class="login-box__input" placeholder="Raza (ej. Mestizo)" required>
+      </div>
+
+      <!-- Datos del Dueño -->
+      <div class="form-row">
+        <input type="text" id="cita-dueno" class="login-box__input" placeholder="Nombre del dueño" required>
+        <input type="tel" id="cita-telefono" class="login-box__input" placeholder="Celular (ej. 715...)" required>
+      </div>
+
+      <!-- Servicio y Fecha -->
       <select id="cita-servicio" class="login-box__input">
-        <option value="Consulta General">Consulta General</option>
-        <option value="Vacunación">Vacunación y Desparasitación</option>
-        <option value="Baño y Peluquería">Baño y Peluquería</option>
+        <option value="Consulta General" data-precio="80">Consulta General — Bs. 80</option>
+        <option value="Vacunación" data-precio="120">Vacunación y Desparasitación — Bs. 120</option>
+        <option value="Baño y Peluquería" data-precio="100">Baño y Peluquería — Bs. 100</option>
       </select>
-      <input type="date" id="cita-fecha" class="login-box__input" required>
-      <button type="submit" class="btn btn--primary login-box__btn">Confirmar Reserva</button>
+
+      <div class="form-row">
+        <input type="date" id="cita-fecha" class="login-box__input" required>
+        <select id="cita-pago" class="login-box__input">
+          <option value="Efectivo (Bs.)">💵 Efectivo (Bs.)</option>
+          <option value="QR Simple (Bs.)">📱 QR Simple (Bs.)</option>
+          <option value="Tarjeta en clínica">💳 Tarjeta en clínica</option>
+        </select>
+      </div>
+
+      <div id="cita-precio" class="precio-badge">Total a pagar: Bs. 80</div> <!-- Muestra el monto en Bs -->
+
+      <button type="submit" class="btn btn--primary login-box__btn">Confirmar Registro</button>
       <p id="cita-mensaje" class="login-box__msg"></p>
     </form>
   </div>

@@ -1,25 +1,33 @@
-:root {
-  --color-primary: #0d9488;
-  --color-primary-dark: #0f766e;
-  --color-primary-light: #f0fdfa;
-  --color-accent: #f97316;
-  --color-accent-dark: #ea580c;
-  --color-bg: #f8fafc;
-  --color-white: #ffffff;
-  --color-text: #1e293b;
-  --color-text-muted: #64748b;
-  --color-border: #cbd5e1;
+:root { /* Paleta de colores global */
+  --color-primary: #0d9488; /* Verde turquesa principal */
+  --color-primary-dark: #0f766e; /* Verde oscuro para hover */
+  --color-primary-light: #f0fdfa; /* Fondo verde suave */
+  --color-accent: #f97316; /* Naranja para emergencias */
+  --color-accent-dark: #ea580c; /* Naranja oscuro para hover */
+  --color-bg: #f8fafc; /* Fondo general gris claro */
+  --color-white: #ffffff; /* Blanco puro */
+  --color-text: #1e293b; /* Texto principal oscuro */
+  --color-text-muted: #64748b; /* Texto secundario gris */
+  --color-border: #cbd5e1; /* Bordes suaves */
+}
+
+html {
+  scroll-behavior: smooth; /* Desplazamiento suave al tocar enlaces del menú */
 }
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+  margin: 0; /* Quita márgenes por defecto */
+  padding: 0; /* Quita rellenos por defecto */
+  box-sizing: border-box; /* Evita que los bordes agranden las cajas */
 }
 
 .page {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: var(--color-bg);
-  color: var(--color-text);
-  line-height: 1.6;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Tipografía moderna */
+  background-color: var(--color-bg); /* Fondo general */
+  color: var(--color-text); /* Color de texto */
+  line-height: 1.6; /* Espaciado entre líneas */
+}
+
+.oculto {
+  display: none !important; /* Clase auxiliar para ocultar formularios o botones */
 }

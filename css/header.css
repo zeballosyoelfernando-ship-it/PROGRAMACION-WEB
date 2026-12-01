@@ -1,7 +1,7 @@
 .header {
-  background-color: var(--color-white);
-  border-bottom: 1px solid var(--color-border);
-  position: sticky;
+  background-color: var(--color-white); /* Fondo blanco */
+  border-bottom: 1px solid var(--color-border); /* Línea inferior */
+  position: sticky; /* Se mantiene pegado arriba al bajar */
   top: 0;
   z-index: 100;
 }
@@ -13,6 +13,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  position: relative; /* Sirve de referencia para desplegar el menú móvil */
 }
 
 .header__brand {
@@ -20,6 +21,17 @@
   font-weight: 700;
   color: var(--color-primary);
   text-decoration: none;
+}
+
+.header__toggle {
+  display: none; /* Oculto en computadora */
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-size: 1.5rem;
+  padding: 0.2rem 0.6rem;
+  color: var(--color-primary);
+  cursor: pointer;
 }
 
 .header__menu {
@@ -40,4 +52,32 @@
 .header__enlace--activo {
   color: var(--color-primary);
   border-bottom: 2px solid var(--color-primary);
+}
+
+/* DISEÑO RESPONSIVO (CELULARES Y TABLETS) */
+@media (max-width: 768px) {
+  .header__toggle {
+    display: block; /* Muestra el botón hamburguesa ☰ */
+  }
+
+  .header__nav {
+    display: none; /* Esconde el menú horizontal por defecto */
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: var(--color-white);
+    border-bottom: 1px solid var(--color-border);
+    padding: 1rem 1.5rem;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+  }
+
+  .header__nav--activo {
+    display: block; /* Muestra el menú desplegado al tocar ☰ */
+  }
+
+  .header__menu {
+    flex-direction: column; /* Apila los enlaces uno debajo del otro */
+    gap: 0.9rem;
+  }
 }
